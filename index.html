@@ -3,83 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CB – Plataforma de Consultoria em Política Social e Justiça</title>
+<title>CB Consultoria em Política Social e Justiça</title>
 <meta name="description" content="Pesquisa, análise e soluções em política social e justiça. Reino Unido, Angola, Turquia e internacional.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="progress"></div>
 <header>
-  <a class="logo" href="#inicio">CB<span>Consultoria</span></a>
-  <button id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
-  <nav id="nav">
-    <a href="#areas">Áreas</a><a href="#presenca">Presença</a><a href="#assistente">Assistente</a><a href="#marcar">Marcar consulta</a>
-    <button id="openPanel" class="ghost">Os meus pedidos <b id="count">0</b></button>
-    <button id="theme" class="ghost" aria-label="Mudar tema">◐</button>
-  </nav>
+  <a class="logo" href="#topo"><b>CB</b><span>Política Social<br>e Justiça</span></a>
+  <nav><a href="#areas">Áreas</a><a href="#mundo">Onde estamos</a><a class="pill" href="#processo">Marcar consulta</a></nav>
 </header>
 
 <main>
-<section id="inicio" class="hero">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">Pesquisa • Análise • Soluções</p>
-      <h1>Consultoria em <em>Política Social</em> e <em>Justiça</em></h1>
-      <p class="lead">Construindo uma sociedade mais justa, equitativa e inclusiva.</p>
-      <p class="countries">Reino Unido · Angola · Turquia · Internacional</p>
-      <a class="btn" href="#marcar">Marcar consulta</a>
-      <a class="btn outline" href="#assistente">Descobrir o meu serviço</a>
+<section id="topo" class="hero">
+  <div class="intro">
+    <h1>Onde há desequilíbrio, há trabalho a fazer.</h1>
+    <p>Pesquisa, análise e soluções para uma sociedade mais justa, equitativa e inclusiva. Escolha um problema e veja como respondemos.</p>
+    <div id="problems" role="group" aria-label="Escolha um problema"></div>
+  </div>
+  <div class="stage">
+    <div id="scale" aria-hidden="true">
+      <div class="post"></div><div class="base"></div>
+      <div id="beam"></div><div class="pivot"></div>
+      <div class="pan" id="panL"><div class="load"></div><i></i></div>
+      <div class="pan" id="panR"><div class="load"></div><i></i></div>
+    </div>
+    <div id="verdict" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="areas">
+  <h2>O que fazemos</h2>
+  <div id="list"></div>
+</section>
+
+<section id="mundo">
+  <h2>Três países, uma rede internacional</h2>
+  <div id="clocks"></div>
+</section>
+
+<section id="processo">
+  <h2>Abra o seu processo</h2>
+  <p class="sub">Preencha a ficha. O documento ao lado escreve-se sozinho e segue pelo WhatsApp.</p>
+  <div class="desk">
+    <form id="form">
+      <fieldset><legend>Serviço</legend><div id="services" class="choices"></div></fieldset>
+      <fieldset><legend>Dia preferido</legend><div id="days" class="choices days"></div></fieldset>
+      <fieldset><legend>Hora preferida</legend><div id="hours" class="choices"></div></fieldset>
+      <label>O seu nome<input name="nome" autocomplete="name" required></label>
+      <label>O seu email<input name="email" type="email" autocomplete="email" required></label>
+      <label>O que se passa?<textarea name="mensagem" rows="4" maxlength="1200"></textarea></label>
+      <button class="send">Enviar pelo WhatsApp</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <div class="paperwrap">
+      <article id="paper">
+        <h3>Pedido de consulta</h3>
+        <dl>
+          <dt>Requerente</dt><dd data-k="nome"></dd>
+          <dt>Contacto</dt><dd data-k="email"></dd>
+          <dt>Serviço</dt><dd data-k="servico"></dd>
+          <dt>Data</dt><dd data-k="quando"></dd>
+          <dt>Assunto</dt><dd data-k="mensagem"></dd>
+        </dl>
+        <div id="stamp">Pronto a enviar</div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="areas"><div class="wrap">
-  <h2 class="reveal">Áreas de especialização</h2>
-  <div class="explorer reveal">
-    <div id="tabs" role="tablist"></div>
-    <article id="detail" role="tabpanel"></article>
-  </div>
-</div></section>
-
-<section id="presenca" class="alt"><div class="wrap split">
-  <div class="reveal">
-    <h2>Presença global</h2>
-    <p>Arraste o globo ou escolha um destino.</p>
-    <div id="places" class="chips"></div>
-    <p id="placeText" class="note">Reino Unido, Angola, Turquia e parcerias internacionais.</p>
-  </div>
-  <canvas id="globe" class="reveal" aria-label="Globo com Reino Unido, Angola e Turquia"></canvas>
-</div></section>
-
-<section id="assistente"><div class="wrap narrow">
-  <h2 class="reveal">Que serviço precisa?</h2>
-  <div id="quiz" class="box reveal"></div>
-</div></section>
-
-<section id="marcar" class="alt"><div class="wrap narrow">
-  <h2 class="reveal">Marcar consulta</h2>
-  <ol id="steps" class="reveal"><li>Serviço</li><li>Data e hora</li><li>Os seus dados</li><li>Confirmar</li></ol>
-  <div id="booking" class="box reveal"></div>
-</div></section>
-
-<section><div class="wrap narrow">
-  <h2 class="reveal">A nossa missão</h2>
-  <p class="mission reveal">Prestar serviços de consultoria profissional, contribuir para uma investigação significativa e apoiar o desenvolvimento de soluções baseadas em evidências para os desafios sociais.</p>
-  <div id="faq" class="reveal"></div>
-</div></section>
+<section id="missao">
+  <p class="mission">Prestar serviços de consultoria profissional, contribuir para uma investigação significativa e apoiar o desenvolvimento de soluções baseadas em evidências para os desafios sociais.</p>
+  <div id="faq"></div>
+</section>
 </main>
 
-<footer><p>Juntos pela Justiça Social e pelo Desenvolvimento Sustentável.</p><small>© 2026 CB – Consultoria em Política Social e Justiça</small></footer>
-
-<aside id="panel" aria-label="Os meus pedidos" inert>
-  <button id="closePanel" class="ghost">Fechar ✕</button>
-  <h3>Os meus pedidos</h3>
-  <p class="note">Guardados apenas neste navegador.</p>
-  <div id="list"></div>
-</aside>
-<div id="toast" role="status"></div>
-
+<footer>
+  <p>Juntos pela Justiça Social e pelo Desenvolvimento Sustentável.</p>
+  <a id="wa" class="send" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  <small>© 2026 CB Consultoria em Política Social e Justiça</small>
+</footer>
 <script src="dados.js"></script>
 <script src="app.js"></script>
 </body>
